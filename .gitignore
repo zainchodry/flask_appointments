@@ -1,0 +1,48 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# IDE settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Flask specific
+instance/
+*.db
+*.sqlite3
+
+# Logs & temp files
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.pid
+*.seed
+*.pid.lock
+*.tmp
+*.temp
+
+# Byte-compiled / optimized files
+*.pyo
+*.pyd
+*.pyc
+
+# Testing
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db

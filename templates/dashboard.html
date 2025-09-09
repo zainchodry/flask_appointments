@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* Dashboard Container */
+.dashboard-container {
+    margin-top: 40px;
+}
+
+/* Section Cards */
+.card-section {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.08);
+    padding: 25px;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.card-section h3 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Form Styling */
+.card-section form input,
+.card-section form button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.card-section button {
+    background: linear-gradient(45deg, #0d6efd, #0056b3);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 15px rgba(13, 110, 253, 0.3);
+}
+
+/* List Styling */
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+ul li {
+    background: #f8f9fa;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border-left: 5px solid #0d6efd;
+    transition: 0.2s;
+}
+
+ul li:hover {
+    background: #e9f2ff;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="container dashboard-container">
+    <h2 class="fw-bold mb-4">Dashboard</h2>
+
+    {% if current_user.role == "provider" %}
+        <!-- Availability -->
+        <div class="card-section">
+            <h3>Your Availability</h3>
+            <form method="post" action="{{ url_for('main.add_availability') }}" class="d-flex flex-wrap">
+                <input type="date" name="date" class="form-control w-auto" required>
+                <input type="time" name="time" class="form-control w-auto" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul>
+                {% for slot in availability %}
+                    <li><i class="bi bi-calendar-event"></i> {{ slot.date }} at {{ slot.time }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Provider Appointments -->
+        <div class="card-section">
+            <h3>Your Appointments</h3>
+            <ul>
+                {% for appt in appointments %}
+                    <li>
+                        <i class="bi bi-person-circle"></i> {{ appt.date }} at {{ appt.time }}  
+                        <br><small class="text-muted">Client: {{ appt.client.username }}</small>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <!-- Client Appointments -->
+        <div class="card-section">
+            <h3>Your Appointments</h3>
+            <ul>
+                {% for appt in appointments %}
+                    <li>
+                        <i class="bi bi-person-badge"></i> {{ appt.date }} at {{ appt.time }}  
+                        <br><small class="text-muted">With {{ appt.provider.username }}</small>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

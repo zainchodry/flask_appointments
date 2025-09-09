@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* Container */
+.book-container {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Booking Card */
+.booking-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Title */
+.booking-card h2 {
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Select dropdown */
+.booking-card select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    transition: border 0.2s ease;
+}
+
+.booking-card select:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0px 0px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* Book button */
+.booking-card button {
+    background: linear-gradient(45deg, #0d6efd, #0056b3);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.booking-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 8px 18px rgba(13, 110, 253, 0.3);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="book-container">
+    <div class="booking-card">
+        <h2>Book Appointment with {{ provider.username }}</h2>
+        <form method="post">
+            <select name="avail_id" required>
+                {% for slot in availability %}
+                    <option value="{{ slot.id }}">{{ slot.date }} at {{ slot.time }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Book</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* General page styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #e4ebf7);
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Welcome Section */
+.welcome-section {
+    margin-top: 60px;
+    padding: 40px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.08);
+    animation: fadeIn 1s ease-in-out;
+    text-align: center;
+}
+
+.welcome-section h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.welcome-section .highlight {
+    color: #0d6efd; /* Bootstrap primary blue */
+}
+
+.welcome-section p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* Button styling */
+.btn-primary {
+    background: linear-gradient(45deg, #0d6efd, #0056b3);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 8px 20px rgba(13, 110, 253, 0.3);
+}
+
+/* Flash messages */
+.alert {
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="welcome-section">
+    <h2 class="fw-bold">Welcome to <span class="highlight">Online Appointment Booking</span></h2>
+    <p class="lead">Book appointments with <strong>doctors</strong>, <strong>tutors</strong>, or <strong>service providers</strong>.</p>
+    <a href="{{ url_for('main.appointments') }}" class="btn btn-primary btn-lg mt-3 shadow-sm">
+        Book an Appointment
+    </a>
+</div>
+{% endblock %}
